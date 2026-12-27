@@ -12,3 +12,15 @@ jobs:
         working-directory: server
       - run: npm ci && npm run build
         working-directory: client
+
+  # Render deploys the server only after the tests pass (main branch pushes only)
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::warning::RENDER_DEPLOY_HOOK is not set, skipping deploy"; exit 0; fi
+          curl -fsS -o /dev/null -X POST "$HOOK"
