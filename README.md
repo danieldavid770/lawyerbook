@@ -3,6 +3,11 @@
 פוסטים עם תמונה, פיד של מי שאתם עוקבים אחריו, לייקים ותגובות, צ'אט והתראות בזמן אמת,
 עוזר כתיבה מבוסס Gemini, בדיקת תוכן פוגעני ועמוד ניהול.
 
+**האתר:** https://lawyerbook.netlify.app
+**השרת:** https://lawyerbook-api.onrender.com ([בדיקת תקינות](https://lawyerbook-api.onrender.com/api/health))
+
+השרת רץ בתוכנית החינמית של Render ונרדם כשאין בו שימוש, לכן הבקשה הראשונה יכולה לקחת כדקה.
+
 **טכנולוגיות:** React (Vite) · Node.js + Express · MongoDB + Mongoose · Socket.IO · bcrypt + JWT · Gemini · Cloudinary · Jest + supertest
 
 ## הרצה מקומית
