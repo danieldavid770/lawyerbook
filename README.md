@@ -44,7 +44,7 @@ npm run make-admin -- you@example.com
 | `CLIENT_URL` | כן | כתובת האתר היחידה שה־CORS מאשר, בלי `/` בסוף |
 | `PORT` | לא | ברירת מחדל `5050` |
 | `GEMINI_API_KEY` | בייצור | עוזר הכתיבה ובדיקת התוכן |
-| `GEMINI_MODEL` | לא | ברירת מחדל `gemini-flash-latest` |
+| `GEMINI_MODEL` | לא | ברירת מחדל `gemini-flash-lite-latest` |
 | `CLOUDINARY_CLOUD_NAME` / `_API_KEY` / `_API_SECRET` | בייצור | אחסון התמונות |
 | `POLLINATIONS_KEY` | לא | בלי מפתח יצירת תמונות מוגבלת בקצב |
 | `FIREBASE_PROJECT_ID` | לא | התחברות עם Google |

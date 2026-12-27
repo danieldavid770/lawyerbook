@@ -31,7 +31,7 @@ async function gemini(prompt, file, json) {
   if (!process.env.GEMINI_API_KEY) throw new HttpError(503, 'הבינה המלאכותית לא מוגדרת בשרת (חסר GEMINI_API_KEY)');
   const parts = [{ text: prompt }];
   if (file) parts.push({ inline_data: { mime_type: file.mimetype, data: file.buffer.toString('base64') } });
-  const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  const model = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
@@ -40,6 +40,7 @@ async function gemini(prompt, file, json) {
   }).catch(() => null);
   if (!res?.ok) {
     console.error('Gemini error', res?.status);
+    if (res?.status === 429) throw new HttpError(429, 'מכסת הבינה המלאכותית התמלאה, נסו שוב בעוד דקה');
     throw new HttpError(502, 'הבינה המלאכותית לא זמינה כרגע, נסו שוב');
   }
   const data = await res.json();
