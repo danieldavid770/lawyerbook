@@ -19,6 +19,8 @@ function createApp() {
   app.use('/api/auth', require('./routes/auth')());
   app.use('/api/users', require('./routes/users'));
   app.use('/api/posts', require('./routes/posts')());
+  app.use('/api/ai', require('./routes/ai')());
+  app.use('/api/admin', require('./routes/admin'));
   app.use('/api', require('./routes/social')());
   app.use((req, res) => res.status(404).json({ message: 'לא נמצא' }));
 
