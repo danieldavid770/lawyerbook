@@ -5,11 +5,18 @@ import { Avatar, Icon, useApp } from './ui.jsx';
 export default function Layout({ children }) {
   const { user, unread, unreadChats, logout } = useApp();
   const [q, setQ] = useState('');
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const inConversation = /^\/chat\/.+/.test(pathname);
   const writing = pathname === '/new' || pathname.endsWith('/edit');
 
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    setTheme(next);
+  };
   const search = (e) => {
     e.preventDefault();
     navigate(`/search?q=${encodeURIComponent(q)}`);
@@ -28,6 +35,9 @@ export default function Layout({ children }) {
         <form className="top-search" onSubmit={search} role="search">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="חיפוש משתמשים" aria-label="חיפוש משתמשים" />
         </form>
+        <button className="icon-btn" onClick={toggleTheme} aria-label={theme === 'dark' ? 'מעבר למצב בהיר' : 'מעבר למצב כהה'}>
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+        </button>
         {user.role === 'admin' && <Link className="icon-btn mobile-only" to="/admin" aria-label="ניהול"><Icon name="admin" /></Link>}
         <Link className="icon-btn" to="/notifications" aria-label={`התראות (${unread} חדשות)`}>
           <Icon name="bell" />{unread > 0 && <b className="badge">{unread}</b>}

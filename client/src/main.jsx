@@ -3,4 +3,6 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './styles.css';
 
+document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+
 createRoot(document.getElementById('root')).render(<BrowserRouter><App /></BrowserRouter>);
