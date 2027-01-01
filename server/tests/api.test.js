@@ -2,12 +2,14 @@ process.env.JWT_SECRET = 'test-secret-not-for-production';
 process.env.CLIENT_URL = 'http://localhost:5173';
 delete process.env.GEMINI_API_KEY;
 
+const http = require('http');
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const createApp = require('../src/app');
 const { User, Post } = require('../src/models');
+const { attachSocket } = require('../src/socket');
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 let db, app;
@@ -26,6 +28,17 @@ async function register(name = 'דנה') {
 }
 const makePost = (user, text = 'פוסט ראשון') =>
   Post.create({ author: user._id, text, image: 'https://example.com/a.png' });
+
+// Socket.IO over a plain WebSocket: "40" asks to connect, the answer is "40" (accepted) or "44" (refused)
+const socketReply = (port, token) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${port}/socket.io/?EIO=4&transport=websocket`);
+  ws.onerror = reject;
+  ws.onmessage = ({ data }) => {
+    if (data.startsWith('0')) return ws.send(`40${JSON.stringify({ token })}`);
+    ws.close();
+    resolve(data.slice(0, 2));
+  };
+});
 
 describe('users', () => {
   test('register stores a bcrypt hash and never returns it', async () => {
@@ -88,6 +101,23 @@ describe('security', () => {
     const user = await register();
     await User.updateOne({ _id: user._id }, { blocked: true });
     await request(app).get('/api/posts/feed').set('Authorization', user.auth).expect(403);
+  });
+
+  test('a socket connection needs a valid token', async () => {
+    const user = await register();
+    const server = http.createServer(app);
+    const io = attachSocket(server);
+    await new Promise((done) => server.listen(0, done));
+    const connect = (token) => socketReply(server.address().port, token);
+    try {
+      expect(await connect()).toBe('44');
+      expect(await connect(jwt.sign({ id: user._id }, 'wrong-secret'))).toBe('44');
+      expect(await connect(user.token)).toBe('40');
+      await User.updateOne({ _id: user._id }, { blocked: true });
+      expect(await connect(user.token)).toBe('44');
+    } finally {
+      await io.close();
+    }
   });
 
   test('script tags are stripped from comments', async () => {
