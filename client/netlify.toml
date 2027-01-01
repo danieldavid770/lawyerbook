@@ -1,5 +1,7 @@
 # Google sign-in: set VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN and VITE_FIREBASE_PROJECT_ID
 # in the site's environment variables, then redeploy (Vite reads them at build time).
+# These values are public (every browser receives them), so also set there, or Netlify's secrets scan fails the build:
+# SECRETS_SCAN_OMIT_KEYS=VITE_FIREBASE_API_KEY,VITE_FIREBASE_AUTH_DOMAIN
 [build]
   command = "npm run build"
   publish = "dist"
