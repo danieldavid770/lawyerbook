@@ -20,7 +20,7 @@ async function uploadImage(file) {
     });
   }
   if (production()) throw new HttpError(503, 'אחסון התמונות לא מוגדר');
-  // ponytail: local-disk fallback for development only, so the app runs before Cloudinary keys exist
+  // Local-disk fallback for development only, so the app runs before Cloudinary keys exist
   const name = `${crypto.randomUUID()}.${file.mimetype.split('/')[1]}`;
   await fs.mkdir(UPLOADS, { recursive: true });
   await fs.writeFile(path.join(UPLOADS, name), file.buffer);
