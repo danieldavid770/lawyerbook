@@ -91,20 +91,20 @@ npm run make-admin -- you@example.com
 
 <div dir="rtl">
 
-| משתנה | חובה | הסבר |
+| משתנה | מתי נדרש | הסבר |
 |---|---|---|
-| `MONGO_URI` | כן | כתובת מסד הנתונים |
-| `JWT_SECRET` | כן | מחרוזת אקראית ארוכה לחתימת הטוקנים |
-| `CLIENT_URL` | כן | הכתובת היחידה שה־CORS מאשר (כתובת האתר, ללא לוכסן בסוף) |
-| `JWT_EXPIRES_IN` | לא | תוקף הטוקן, ברירת המחדל יום אחד (`1d`) |
-| `PORT` | לא | ברירת המחדל `5050` |
-| `GEMINI_API_KEY` | בייצור | עוזר הכתיבה ובדיקת התוכן |
-| `GEMINI_MODEL` | לא | ברירת המחדל `gemini-flash-lite-latest` |
-| `CLOUDINARY_CLOUD_NAME` | בייצור | אחסון התמונות |
-| `CLOUDINARY_API_KEY` | בייצור | אחסון התמונות |
-| `CLOUDINARY_API_SECRET` | בייצור | אחסון התמונות |
-| `POLLINATIONS_KEY` | לא | יצירת תמונות. ללא מפתח הקצב מוגבל |
-| `FIREBASE_PROJECT_ID` | לא | כניסה עם Google |
+| `MONGO_URI` | תמיד | כתובת מסד הנתונים |
+| `JWT_SECRET` | תמיד | מחרוזת אקראית ארוכה לחתימת הטוקנים |
+| `CLIENT_URL` | תמיד | הכתובת היחידה שה־CORS מאשר (כתובת האתר, ללא לוכסן בסוף) |
+| `JWT_EXPIRES_IN` | רשות | תוקף הטוקן, ברירת המחדל יום אחד (`1d`) |
+| `PORT` | רשות | ברירת המחדל `5050` |
+| `GEMINI_API_KEY` | באתר החי | עוזר הכתיבה ובדיקת התוכן |
+| `GEMINI_MODEL` | רשות | ברירת המחדל `gemini-flash-lite-latest` |
+| `CLOUDINARY_CLOUD_NAME` | באתר החי | אחסון התמונות |
+| `CLOUDINARY_API_KEY` | באתר החי | אחסון התמונות |
+| `CLOUDINARY_API_SECRET` | באתר החי | אחסון התמונות |
+| `POLLINATIONS_KEY` | רשות | יצירת תמונות. ללא מפתח הקצב מוגבל |
+| `FIREBASE_PROJECT_ID` | לכניסה עם Google | מזהה הפרויקט ב־Firebase |
 
 </div>
 
