@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Avatar, Icon, useApp } from './ui.jsx';
 
 export default function Layout({ children }) {
-  const { user, unread, logout } = useApp();
+  const { user, unread, unreadChats, logout } = useApp();
   const [q, setQ] = useState('');
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -38,7 +38,7 @@ export default function Layout({ children }) {
       <nav className="side" aria-label="תפריט">
         {item('/', 'feed', 'פיד')}
         {item('/search', 'search', 'חיפוש')}
-        {item('/chat', 'chat', 'צ\'אט')}
+        {item('/chat', 'chat', 'צ\'אט', unreadChats)}
         {item('/notifications', 'bell', 'התראות', unread)}
         {item(`/u/${user._id}`, 'profile', 'פרופיל')}
         {user.role === 'admin' && item('/admin', 'admin', 'ניהול')}
@@ -52,7 +52,7 @@ export default function Layout({ children }) {
         {item('/', 'feed', 'פיד')}
         {item('/search', 'search', 'חיפוש')}
         {item('/new', 'plus', 'חדש')}
-        {item('/chat', 'chat', 'צ\'אט')}
+        {item('/chat', 'chat', 'צ\'אט', unreadChats)}
         {item(`/u/${user._id}`, 'profile', 'פרופיל')}
       </nav>
     </div>

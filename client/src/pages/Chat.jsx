@@ -5,7 +5,7 @@ import { Avatar, Icon, useApp } from '../components/ui.jsx';
 
 export default function Chat() {
   const { id } = useParams();
-  const { user, socket, toast } = useApp();
+  const { user, socket, toast, countUnreadChats } = useApp();
   const [chats, setChats] = useState([]);
   const [filter, setFilter] = useState('');
   const [thread, setThread] = useState(null);
@@ -16,7 +16,9 @@ export default function Chat() {
   const typingTimer = useRef(null);
   const lastTypingSent = useRef(0);
 
-  const loadChats = useCallback(() => api('/chat').then(setChats).catch((e) => toast(e.message)), [toast]);
+  const loadChats = useCallback(() => api('/chat')
+    .then((rows) => { setChats(rows); countUnreadChats(rows); })
+    .catch((e) => toast(e.message)), [toast, countUnreadChats]);
   useEffect(() => { loadChats(); }, [loadChats, id]);
 
   useEffect(() => {
@@ -25,9 +27,9 @@ export default function Chat() {
     setText('');
     if (!id) return;
     let alive = true;
-    api(`/chat/${id}`).then((t) => alive && setThread(t)).catch((e) => toast(e.message));
+    api(`/chat/${id}`).then((t) => { if (alive) { setThread(t); loadChats(); } }).catch((e) => toast(e.message));
     return () => { alive = false; };
-  }, [id, toast]);
+  }, [id, toast, loadChats]);
 
   useEffect(() => {
     if (!socket) return;
